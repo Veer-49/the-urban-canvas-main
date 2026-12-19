@@ -2,28 +2,32 @@ import { useCallback, useEffect, useState } from "react";
 
 export const testimonials = [
   {
+    title: "A smooth experience from planning to execution.",
     quote:
-      "We moved 40% of our paid-social budget into billboards on SmartAds' plan. Store visits went up in week two and never came back down.",
-    name: "Priya Nair",
-    role: "CMO, Zaffron Coffee",
+      "SmartAds made our outdoor advertising campaign much easier to manage. Their team helped us identify suitable locations, coordinate media bookings and ensure smooth execution across multiple areas.",
+    name: "Aarav Mehta",
+    role: "Marketing Head · Consumer Brand",
   },
   {
+    title: "The right visibility for our brand.",
     quote:
-      "The site survey pack alone was worth it — traffic counts, photos, sightlines. We knew exactly what we were buying before signing.",
-    name: "Daniel Okafor",
-    role: "Head of Growth, Nimbus Fintech",
+      "We wanted to increase our brand presence in key markets, and SmartAds helped us plan a campaign around the locations that mattered most to our audience. The coordination and support throughout the campaign were excellent.",
+    name: "Priya Shah",
+    role: "Brand Manager · Retail Company",
   },
   {
+    title: "Reliable coordination across cities.",
     quote:
-      "Our rooftop takeover went live in nine days including permits and printing. No other agency even quoted that timeline.",
-    name: "Meera Shah",
-    role: "Brand Director, Verra EV",
+      "Managing an outdoor campaign across multiple cities can be challenging. SmartAds provided a single point of coordination for media planning, installation and campaign updates. It made the entire process more organised.",
+    name: "Rahul Kapoor",
+    role: "Marketing Director · Automotive Company",
   },
   {
+    title: "A dependable advertising partner.",
     quote:
-      "Geo-tagged proof of posting every 48 hours ended the arguments with finance. That reporting is the reason we renewed.",
-    name: "Tom Bergstrom",
-    role: "VP Marketing, Halden Retail",
+      "From understanding our requirements to suggesting suitable advertising formats, the SmartAds team was responsive and professional. We appreciated the transparency and attention given to campaign execution.",
+    name: "Neha Desai",
+    role: "Business Development Head · Financial Services Company",
   },
 ];
 
@@ -50,6 +54,7 @@ export function TestimonialsCarousel() {
       >
         {testimonials.map((t) => (
           <figure key={t.name} className="w-full shrink-0 px-8 py-14 sm:px-16">
+            <p className="font-display text-2xl uppercase tracking-wide neon-text">{t.title}</p>
             <p className="font-display text-5xl leading-[1.05] text-accent">“</p>
             <blockquote className="mt-2 max-w-3xl text-xl leading-relaxed sm:text-2xl">
               {t.quote}

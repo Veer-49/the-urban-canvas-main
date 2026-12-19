@@ -57,10 +57,10 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
   return (
     <form onSubmit={onSubmit} className="panel scanlines p-6 sm:p-8" noValidate>
       <p className="display text-3xl">
-        Get your <span className="hot-text">free media plan</span>
+        Get your <span className="hot-text">free outdoor media plan</span>
       </p>
       <p className="mt-1 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-        + 2026 OOH Playbook PDF · No obligation
+        {new Date().getFullYear()} OOH Advertising Playbook PDF included · No obligation
       </p>
 
       <div className={`mt-6 grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
@@ -82,11 +82,11 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
         </div>
         <div className={compact ? "" : "sm:col-span-2"}>
           <select name="budget" className={fieldClass} defaultValue="">
-            <option value="">Monthly budget</option>
-            <option>Under $5k</option>
-            <option>$5k – $25k</option>
-            <option>$25k – $100k</option>
-            <option>$100k+</option>
+            <option value="">Monthly campaign budget</option>
+            <option>Under ₹5,00,000</option>
+            <option>₹5,00,000 – ₹25,00,000</option>
+            <option>₹25,00,000 – ₹1,00,00,000</option>
+            <option>₹1,00,00,000+</option>
           </select>
         </div>
         <div className={compact ? "" : "sm:col-span-2"}>
@@ -104,10 +104,10 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
         type="submit"
         className="glow-pulse mt-6 w-full rounded-md bg-primary px-6 py-4 font-display text-2xl tracking-wide text-primary-foreground transition hover:brightness-110"
       >
-        Claim my billboard slot
+        Get my free media plan
       </button>
       <p className="mt-3 text-center text-[11px] text-muted-foreground">
-        We reply in 24 hours. Your details are never sold or shared.
+        Let's find the right outdoor spaces for your brand.
       </p>
     </form>
   );
