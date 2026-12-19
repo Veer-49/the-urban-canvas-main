@@ -1,7 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { LeadForm } from "@/components/site/LeadForm";
-import { TestimonialsCarousel, testimonials } from "@/components/site/TestimonialsCarousel";
+import { TestimonialsCarousel } from "@/components/site/TestimonialsCarousel";
 import heroSquare from "@/assets/hero-square.jpg";
 import formatBillboard from "@/assets/format-billboard.jpg";
 import formatTransit from "@/assets/format-transit.jpg";
@@ -20,84 +19,6 @@ import invWall from "@/assets/inventory/wall-paintings.jpg";
 import invStadium from "@/assets/inventory/stadium-event-media.jpg";
 import invPetrol from "@/assets/inventory/petrol-pump-branding.jpg";
 
-const TITLE = "Outdoor Advertising Agency | Billboards & DOOH — SmartAds";
-const DESCRIPTION =
-  "SmartAds is an outdoor advertising agency planning billboards, digital DOOH screens, transit wraps and airport media across 60+ cities in India. Free media plan.";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "ProfessionalService",
-              name: "SmartAds",
-              description: DESCRIPTION,
-              areaServed: "Worldwide",
-              serviceType: "Outdoor advertising agency",
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                reviewCount: String(testimonials.length * 27),
-              },
-              review: testimonials.map((t) => ({
-                "@type": "Review",
-                reviewBody: t.quote,
-                author: { "@type": "Person", name: t.name },
-                reviewRating: { "@type": "Rating", ratingValue: "5" },
-              })),
-            },
-            {
-              "@type": "FAQPage",
-              mainEntity: [
-                {
-                  "@type": "Question",
-                  name: "How much does outdoor advertising cost?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "A classic billboard face typically starts around $2,800 for four weeks in a tier-2 market, while digital DOOH screens start near $4,200. Use the SmartAds pricing estimator to model faces, market tier and campaign length.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: "What types of outdoor advertising are available?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Billboards and unipoles, digital LED screens, transit and vehicle wraps, metro and airport media, mall media, bus shelters, street furniture, gantries, kiosks and stadium media.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: "Is outdoor advertising better than digital, TV or radio?",
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: "Outdoor advertising has the lowest average CPM of major media, cannot be skipped or ad-blocked, and delivers around 82% ad recall — higher than digital, radio, newspaper and magazine.",
-                  },
-                },
-              ],
-            },
-          ],
-        }),
-      },
-    ],
-  }),
-  component: Index,
-});
 
 
 const formats = [
@@ -330,7 +251,7 @@ function Marquee({ items, slow = false }: { items: string[]; slow?: boolean }) {
   );
 }
 
-function Index() {
+export default function Index() {
   return (
     <main className="relative">
       {/* Hero */}
